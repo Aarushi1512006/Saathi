@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b6b78"><title>Saathi</title>
+<style>
+:root{--bg:#eef4f5;--card:#fff;--card2:#e3edef;--tx:#10242a;--mu:#68808a;--pri:#0b6b78;--pri2:#0a4f5a;--ac:#ffb020;--ok:#16a870;--red:#e5484d;--sh:0 6px 20px #0b3b4414}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#071a1f;--card:#0f2a31;--card2:#173840;--tx:#e8f3f5;--mu:#8fb0b8;--pri:#15a6b8;--pri2:#0b6b78;--ok:#2fd18b;--sh:0 6px 20px #0008}}
+:root[data-theme=dark]{--bg:#071a1f;--card:#0f2a31;--card2:#173840;--tx:#e8f3f5;--mu:#8fb0b8;--pri:#15a6b8;--pri2:#0b6b78;--ok:#2fd18b;--sh:0 6px 20px #0008}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{height:100%;margin:0}body{background:var(--bg);color:var(--tx);font:16px system-ui,sans-serif}
+button,input{font:inherit}button{cursor:pointer}small{color:var(--mu)}
+.shell{position:relative;max-width:520px;height:100dvh;margin:auto;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.top{display:flex;align-items:center;gap:10px;padding:10px 16px 2px}
+.av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--pri),#0fb5a3);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}.av.avl{width:84px;height:84px;font-size:34px;margin:0 auto 8px}
+.who{flex:1;line-height:1.15}.who small{display:block;font-size:12px}.who b{font-size:17px}
+.spd{background:var(--card);box-shadow:var(--sh);border-radius:20px;padding:7px 11px;font-weight:700;font-size:13px}.spd.bad{background:var(--red);color:#fff}
+.ib{position:relative;width:42px;height:42px;border-radius:50%;border:0;background:var(--card);color:var(--tx);box-shadow:var(--sh);display:grid;place-items:center}
+.ib i{position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%;background:var(--red);border:2px solid var(--card)}
+.stl{display:block;padding:0 18px 4px;font-size:11px;min-height:15px}
+#typebar{display:flex;gap:8px;padding:6px 16px}
+input{flex:1;width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--card2);background:var(--card);color:var(--tx);font-size:16px}
+#scroll{flex:1;overflow:auto;padding:0 16px 200px;display:flex;flex-direction:column;gap:12px}
+.screen{display:flex;flex-direction:column;gap:12px}
+.hl{margin:4px 2px 0;font:italic 300 34px/1.05 Georgia,'Times New Roman',serif}.hl em{color:var(--pri);font-weight:700}
+h3{margin:6px 2px -4px;font-size:15px}
+.card{background:var(--card);border-radius:22px;padding:14px;box-shadow:var(--sh)}
+.hero{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-radius:26px;padding:16px;box-shadow:var(--sh)}
+.hero small{color:#ffffffb8}.hrow{display:flex;align-items:center;justify-content:space-between}
+.chip{border:0;border-radius:20px;padding:5px 11px;font-weight:700;font-size:12px}.chip.on{background:#fff;color:var(--ok)}.chip.off{background:#ffffff26;color:#fff}
+.amt{font-size:42px;font-weight:800;line-height:1.1;margin:6px 0 2px}
+.ringw{position:relative;width:92px;height:92px}.ringw svg{transform:rotate(-90deg)}.ringw b{position:absolute;inset:0;display:grid;place-items:center;font-size:20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.stats div{background:#ffffff1f;border-radius:14px;padding:8px;text-align:center}.stats b{display:block;font-size:18px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tiles button{background:var(--card);color:var(--pri);border:0;border-radius:20px;padding:16px 6px;box-shadow:var(--sh);display:flex;flex-direction:column;align-items:center;gap:8px}.tiles b{font-size:12px;color:var(--mu);font-weight:600;text-align:center}
+.near,.apps{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}.near button{flex:none;background:var(--card);color:var(--tx);border:0;border-radius:20px;padding:10px 16px;font-weight:600;box-shadow:var(--sh)}
+.app{flex:none;padding:10px 15px;border-radius:20px;background:var(--card);box-shadow:var(--sh);font-size:14px;font-weight:600;border:2px solid transparent}.app.on{border-color:var(--ok)}
+#nav{background:linear-gradient(135deg,#13a37f,var(--pri));color:#fff;border-radius:24px;padding:16px;box-shadow:var(--sh)}
+#nav .t{display:flex;align-items:baseline;justify-content:space-between;gap:8px}#turn{font-size:26px;font-weight:800;line-height:1.1}#tdist{font-size:22px;font-weight:800;white-space:nowrap}
+#navsub{font-size:14px;font-weight:600;margin-top:4px;opacity:.9}#nav .nb{display:flex;gap:8px;margin-top:12px}#nav .nb button{flex:1;padding:12px;border-radius:14px;border:0;background:#00000040;color:#fff;font-weight:700}
+.oh{display:flex;align-items:center;gap:8px}.badge{background:var(--ac);color:#111;border-radius:8px;padding:3px 8px;font-weight:800;font-size:13px}.badge.demo{background:var(--card2);color:var(--mu)}.oh small{margin-left:auto}
+.of{display:flex;align-items:center;justify-content:space-between;margin:10px 0}.of b{font-size:34px}
+.pk{font-weight:800;border-radius:8px;padding:3px 8px}.pk.good{background:#12392a;color:#4ee0a0}.pk.ok{background:#3b3210;color:#ffd75e}.pk.bad{background:#4a1c1d;color:#ff8a8c}
+.route div{padding:2px 0}.ob{display:flex;gap:10px;margin-top:12px}.ob button{flex:1;padding:16px;border-radius:16px;border:0;font-weight:800;font-size:17px}
+.ob .yes{background:var(--pri);color:#fff;flex:1.4}.ob .no,.ob .alt{background:var(--card2);color:var(--tx)}
+.empty{text-align:center;padding:6px 0}.empty b{display:block}.empty small{display:block;margin:4px 0 10px}
+.ghost{background:var(--card2);color:var(--tx);border:0;border-radius:14px;padding:12px 16px;font-weight:700}
+#log{display:flex;flex-direction:column;gap:6px;max-height:30vh;overflow:auto}
+.b{padding:10px 12px;border-radius:16px;max-width:92%;background:var(--card2)}.me{align-self:flex-end;background:var(--pri);color:#fff}.sos{background:var(--red);color:#fff;font-weight:600}
+.b a,.b button{display:inline-block;margin:6px 8px 0 0;padding:9px 13px;border-radius:12px;border:0;background:#fff;color:#111;font-weight:700;text-decoration:none;font-size:15px}
+.pills{display:flex;gap:6px;background:var(--card);border-radius:24px;padding:5px;box-shadow:var(--sh)}.pills button{flex:1;border:0;border-radius:20px;padding:10px;background:transparent;color:var(--mu);font-weight:700}.pills button.on{background:var(--pri);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mini{background:var(--card);border-radius:18px;padding:12px;box-shadow:var(--sh)}.mini b{display:block;font-size:22px}
+.li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--card2)}.li:last-child{border:0}.li div b,.li div small{display:block}.pos{color:var(--ok);font-weight:800}.neg{color:var(--red);font-weight:800}
+#tr_body{display:flex;flex-direction:column;gap:10px}#tr_body .li{background:var(--card);border-radius:16px;padding:12px 14px;border:0;box-shadow:var(--sh)}
+.bars{display:flex;align-items:flex-end;gap:8px;height:150px;background:var(--card);border-radius:20px;padding:14px;box-shadow:var(--sh)}.bars div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}.bars i{display:block;width:100%;background:linear-gradient(var(--pri),#0fb5a3);border-radius:8px}.bars small{font-size:11px}
+.big{display:block;width:100%;padding:16px;border-radius:18px;border:0;background:var(--pri);color:#fff;font-weight:800;font-size:17px;text-align:center;text-decoration:none;margin-top:10px}.big.red{background:var(--red)}.big.ghost{background:var(--card2);color:var(--tx)}
+label{display:block;font-weight:600;margin:8px 0}label input{margin-top:6px}.center{text-align:center}.note{display:block;text-align:center;padding:4px 10px}
+.fabs{position:absolute;left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:0 18px;pointer-events:none}.fabs>*{pointer-events:auto}
+.fab{border:0;border-radius:50%;box-shadow:0 8px 22px #0006;color:#fff}.fab.sos{width:62px;height:62px;background:var(--red);font-weight:800;font-size:15px}
+.fab.mic{width:80px;height:80px;background:var(--pri);display:grid;place-items:center}.fab.mic.rec{background:var(--ok)}.fab.mic.hear{background:#3b82f6;animation:p .8s infinite}@keyframes p{50%{opacity:.7}}
+.cap{flex:1;text-align:center;background:var(--card);border-radius:14px;padding:6px 8px;box-shadow:var(--sh);font-size:12px;margin-bottom:4px}
+.nav{position:absolute;left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;background:var(--pri);border-radius:32px;padding:8px;box-shadow:0 10px 26px #0b3b4455}
+.nav button{display:flex;align-items:center;gap:6px;border:0;background:transparent;color:#ffffffcc;border-radius:24px;padding:11px 14px;font-weight:700}.nav button span{display:none}.nav button.on{background:#fff;color:var(--pri)}.nav button.on span{display:inline}
+#toast{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#10242a;color:#fff;padding:10px 16px;border-radius:18px;max-width:90%;z-index:20;font-size:14px;box-shadow:0 8px 24px #0006}
+#splash{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;justify-content:space-between;padding:calc(70px + env(safe-area-inset-top)) 26px calc(26px + env(safe-area-inset-bottom));color:#fff;max-width:520px;margin:auto;background:radial-gradient(130% 55% at 50% 100%,#e8873544,transparent 62%),linear-gradient(180deg,#07323b 0%,#0b5560 52%,#1d6d76 72%,#24323f 100%)}
+#splash h1{margin:0;font:italic 300 40px/1.05 Georgia,serif}#splash h1 b{font-style:normal;font-weight:800;font-family:system-ui,sans-serif;display:block}#splash p{opacity:.8;max-width:290px}
+.scoot{align-self:center;opacity:.95;filter:drop-shadow(0 0 22px #ffb02088)}
+.gs{display:flex;align-items:center;justify-content:space-between;width:100%;background:#fff;color:#10242a;border:0;border-radius:40px;padding:8px 22px 8px 8px;font-weight:700;font-size:17px}.gs .gic{width:50px;height:50px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center}.gs .ch{color:#9bb0b6;letter-spacing:-2px}
+#splash small{display:block;text-align:center;margin-top:14px;color:#ffffffbb}#splash a{color:#fff;text-decoration:underline}
+#login{position:fixed;inset:0;z-index:31;background:var(--bg);display:none;flex-direction:column;justify-content:center;gap:12px;padding:26px;max-width:520px;margin:auto}#login h1{margin:0;font:italic 300 34px/1.1 Georgia,serif}
+</style></head><body>
+<div id="splash"><div><h1>Your Smart <b>Ride Saathi</b></h1><p>Gig workers ka voice co-pilot: raasta, kamai aur safety, bina phone chhue.</p></div>
+<svg class="scoot" width="230" height="110" viewBox="0 0 200 100" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="38" cy="74" r="17"/><circle cx="162" cy="74" r="17"/><path d="M38 74h30l20-30h38l14 30M126 44l8-20h16M84 40h36"/></svg>
+<div><button class="gs" id="gs"><span class="gic">🎙️</span><span>Get Started</span><span class="ch">›››</span></button><small>Already have an account? <a href="#" id="si">Sign in</a></small></div></div>
+<div id="login"><h1 id="lt">Account banao</h1><small>Naam, phone aur PIN daalo. Pehli baar mein account ban jayega.</small>
+<input id="ln" placeholder="Naam"><input id="lp" placeholder="10 digit phone" inputmode="numeric" maxlength="10"><input id="lk" placeholder="PIN (4-6 digit)" type="password" inputmode="numeric" maxlength="6">
+<button class="big" id="lg">Shuru karo</button><small id="le" style="color:var(--red)"></small></div>
+<div class="shell">
+<header class="top"><div class="av" id="av">S</div><div class="who"><small id="gr">Good Morning!</small><b id="nm">Rider</b></div><span class="spd" id="spd">0 km/h</span><button class="ib" id="kb" aria-label="Type"></button><button class="ib" id="bell" aria-label="Alerts"></button></header>
+<div id="typebar" hidden><input id="t" placeholder="Command type karo"><button class="big" style="width:auto;margin:0;padding:0 20px" id="go">Send</button></div>
+<small class="stl" id="st"></small>
+<main id="scroll">
+ <section class="screen" id="s_home">
+  <h2 class="hl"><span>Aaj ki</span> <em>Kamai</em></h2>
+  <section id="nav" hidden><div class="t"><div id="turn"></div><div id="tdist"></div></div><div id="navsub"></div><div class="nb"><button id="nb_demo">▶ Demo drive</button><button id="nb_stop">✖ Band karo</button></div></section>
+  <section class="hero"><div class="hrow"><div><button class="chip off" id="shift">● Offline</button><div class="amt" id="e_amt">₹0</div><small id="e_goal"></small></div>
+   <div class="ringw"><svg width="92" height="92" viewBox="0 0 92 92"><circle cx="46" cy="46" r="35" fill="none" stroke="#ffffff30" stroke-width="9"/><circle id="ring" cx="46" cy="46" r="35" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 220"/></svg><b id="e_pct">0%</b></div></div>
+   <div class="stats"><div><b id="e_trips">0</b><small>trips</small></div><div><b id="e_hrs">0m</b><small>online</small></div><div><b id="e_rph">—</b><small>/ghanta</small></div></div></section>
+  <div class="tiles" id="tiles"></div>
+  <h3>Orders</h3><section id="order" class="card"></section>
+  <h3>Nearby help</h3><div class="near" id="near"></div>
+  <h3>Platforms</h3><div class="apps" id="apps"></div>
+  <h3>Saathi</h3><div class="card"><div id="log"></div></div>
+ </section>
+ <section class="screen" id="s_trips" hidden><h2 class="hl"><span>Aapke</span> <em>Trips</em></h2>
+  <div class="pills"><button id="tp_day" class="on">Aaj</button><button id="tp_week">7 din</button></div><div id="tr_body"></div></section>
+ <section class="screen" id="s_safety" hidden><h2 class="hl"><span>Aapki</span> <em>Safety</em></h2>
+  <div class="card"><b>Emergency</b><p style="margin:6px 0"><small>SOS dabane par 5 second baad paas ke saathiyon ko aapki location jayegi. Beech mein "cancel" bol sakte ho.</small></p>
+   <button class="big red" id="sf_sos">🚨 SOS bhejo</button><a class="big ghost" href="tel:112">📞 112 par call karo</a><button class="big ghost" id="sf_share">📍 Location share karo</button></div>
+  <div class="card" id="sf_info"></div></section>
+ <section class="screen" id="s_me" hidden><h2 class="hl"><span>Aapki</span> <em>Profile</em></h2>
+  <div class="card center"><div class="av avl" id="pf_av">S</div><b id="pf_nm">Rider</b><br><small>Saathi rider</small></div>
+  <div class="card"><label>Daily target (₹)<input id="pf_tg" type="number" inputmode="numeric"></label><label>Speed alert (km/h)<input id="pf_lim" type="number" inputmode="numeric"></label><button class="big" id="pf_save">Save</button></div>
+  <div class="card"><b>Theme</b><div class="pills" style="margin-top:8px;box-shadow:none;background:var(--card2)"><button id="th_auto">Auto</button><button id="th_light">Light</button><button id="th_dark">Dark</button></div></div>
+  <button class="big ghost" id="pf_out">Logout</button>
+  <small class="note">Saathi ek prototype hai. Orders demo hain, kisi platform se judey nahi.</small></section>
+</main>
+<div class="fabs"><button id="sos" class="fab sos">SOS</button><small id="micl" class="cap"></small><button id="mic" class="fab mic"><span id="mi"></span></button></div>
+<nav id="tabs" class="nav"></nav><div id="toast" hidden></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);let S={},tok=localStorage.getItem('saathi_t'),pos=null,hasInit=false;
+const api=(u,b)=>fetch(u+(u.includes('?')?'&':'?')+'t='+tok,{method:b?'POST':'GET',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:b?JSON.stringify(b):undefined}).then(async r=>{if(r.status===401){localStorage.removeItem('saathi_t');location.reload()}return r.json()});
+const apps={Rapido:0,Zomato:1,Swiggy:0,Uber:0,Ola:0};
+const drawApps=()=>$('apps').innerHTML=Object.entries(apps).map(([k,v])=>`<span class="app ${v?'on':''}" data-k="${k}">${v?'🟢':'⚪'} ${k}</span>`).join('');drawApps();
+let rec,recActive=false,mutedUntil=0;
+function say(t,cls='',extra,queue){const d=document.createElement('div');d.className='b '+cls;d.textContent=t;if(extra)d.append(document.createElement('br'),...extra);$('log').append(d);$('log').scrollTop=1e9;if(cls==='sos'){const dt=$('dot');if(dt)dt.hidden=false}if(cls!=='me'&&curTab!=='home')toast(t);
+  if(cls!=='me')speak(t,queue)}
+function speak(t,queue){if(!queue)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';
+  u.onstart=()=>{mutedUntil=Infinity;if(rec&&recActive)try{rec.abort()}catch{}};u.onend=u.onerror=()=>{mutedUntil=Date.now()+700};speechSynthesis.speak(u)}   // never listen to our own voice
+const beep=()=>{const c=new AudioContext(),o=c.createOscillator();o.frequency.value=880;o.connect(c.destination);o.start();setTimeout(()=>o.stop(),700)};
+const link=(t,h)=>Object.assign(document.createElement('a'),{textContent:t,href:h,target:'_blank'});
+const btn=(t,f)=>Object.assign(document.createElement('button'),{textContent:t,onclick:f});
+
+$('lg').onclick=async()=>{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('ln').value,phone:$('lp').value,pin:$('lk').value})}).then(r=>r.json());
+  if(r.token){localStorage.setItem('saathi_t',r.token);localStorage.setItem('saathi_n',r.name||$('ln').value||'Rider');UID=r.uid||'anon';localStorage.setItem('saathi_u',UID);tok=r.token;init()}else $('le').textContent=r.detail||'Error'};
+
+// ---- phonetic matching (Roman + Devanagari spellings of one sound collapse together)
+const sk=s=>s.toLowerCase().normalize('NFC').replace(/kh|gh/g,'k').replace(/ch|sh|jh/g,'s').replace(/th|dh/g,'t').replace(/ph/g,'p')
+ .replace(/[gqc]/g,'k').replace(/[jz]/g,'s').replace(/d/g,'t').replace(/[fbvw]/g,'p')
+ .replace(/[\u0915-\u0918]/g,'k').replace(/[\u091A-\u091D\u0936-\u0938]/g,'s').replace(/[\u091F-\u0922\u0924-\u0927]/g,'t')
+ .replace(/[\u092A-\u092D\u0935]/g,'p').replace(/\u092E/g,'m').replace(/\u0928/g,'n').replace(/\u0930/g,'r').replace(/[\u0932\u0933]/g,'l')
+ .replace(/[^ksptnmrl]/g,'').replace(/(.)\1+/g,'$1');
+const APPK={rapido:sk('rapido'),zomato:sk('zomato'),swiggy:sk('swiggy'),uber:sk('uber')};
+const OFFK=['offline','band','बंद','बन्द'].map(sk),ONK=['online','chalu','shuru','start'].map(sk);
+function parseApps(raw){let pend=[],out=[];
+  for(const w of raw.split(/[\s,।.?!]+/).filter(Boolean)){const s=sk(w),lw=w.toLowerCase();
+    const app=Object.keys(APPK).find(k=>APPK[k]===s)||((lw==='ola'||w==='ओला')&&'ola');
+    if(app)pend.push(app);else if(OFFK.includes(s)||ONK.includes(s)||lw==='on'){pend.forEach(a=>out.push({type:'app',name:a[0].toUpperCase()+a.slice(1),on:ONK.includes(s)||lw==='on'}));pend=[]}}
+  return out}
+const EMG=/emergency|इमरजेंसी|bachao|बचाओ|accident|एक्सीडेंट|madad|मदद/i;
+const YES=/^\s*(haan|han|ha|yes|ok|okay|chalo|theek|sahi|yahi|correct|bilkul|ji haan|हाँ|हां|हा|चलो|ठीक|सही|यही|बिल्कुल|जी हाँ)/i,NO=/^\s*(nahi|nahin|no|na|नहीं|ना)/i;
+const FILL=new Set(('mujhe mera meri please plz saathi sathi raasta rasta rastha bata bataao batao do dena de le chalo chal chalna navigate navigation direction directions jana jaana jaane jane hai he ka ke ki ko tak se liye ab ye yeh yahi sahi jagah ji bhai bro wahan ho ya the same hi nearest nearby near paas nazdeek najdeek sabse kahan kaha '+'मुझे मेरा मेरी प्लीज़ साथी रास्ता रस्ता बता बताओ बताइए दो दे ले चलो चल चलना नेविगेट जाना जाने जाके जाकर है हैं का के की को तक से लिए अब ये यह यही सही जगह जी भाई वहां वहाँ हो या वही ही नजदीकी नज़दीक पास सबसे कहां कहाँ').split(/\s+/));
+const extractDest=raw=>raw.split(/[\s,।.?!]+/).filter(w=>w&&!FILL.has(w.toLowerCase())).join(' ').trim();
+function rules(raw){const t=raw.toLowerCase(),a=parseApps(raw);
+  if(/navigation\s*(band|stop)|नेविगेशन\s*बंद|raasta\s*band|रास्ता\s*बंद|nav stop/.test(t))return[{type:'nav_stop'}];
+  if(/aage\s*(kya|kahan|kaha|kidhar)|आगे\s*(क्या|कहां|कहाँ|किधर)|\bnext\b|ab\s*(kahan|kidhar)|अब\s*(कहां|कहाँ|किधर)|kidhar\s*(mudna|jana)|किधर\s*(मुड़ना|जाना)|कहां\s*जाना\s*है|कहाँ\s*जाना\s*है/.test(t))return[{type:'nav_next'}];
+  const num=+(((raw.replace(/[०-९]/g,d=>'०१२३४५६७८९'.indexOf(d)).replace(/,/g,'')).match(/\d+/)||[0])[0]);
+  if(/shift\s*(khatam|band|end|stop)|शिफ्ट\s*(खत्म|बंद)|kaam\s*khatam|काम\s*खत्म/.test(t))return[{type:'shift',on:false}];
+  if(/shift\s*(shuru|start|chalu)|शिफ्ट\s*(शुरू|चालू)|duty\s*(shuru|start)/.test(t))return[{type:'shift',on:true}];
+  if(/kitna\s*(kamaya|kamai|hua)|कितना\s*(कमाया|कमाई)|aaj\s*ki\s*kamai|आज\s*की\s*कमाई|earnings?|\bstats?\b/.test(t))return[{type:'stats'}];
+  if(/\bbreak\b|aaram|ब्रेक|आराम/.test(t))return[{type:'break'}];
+  if(/pickup\s*(ho\s*gaya|kar\s*liya|done)|utha\s*liya|picked|पिकअप|उठा\s*लिया|passenger\s*(baith|aa\s*gaya|mil\s*gaya)|baith\s*gaya|बैठ\s*गया|पैसेंजर|सवारी/.test(t))return[{type:'order_picked'}];
+  if(/deliver(y|ed)?\s*(ho\s*gay|kar\s*di|done|complete)|pahuncha\s*di|trip\s*(complete|khatam|done)|delivered|डिलीवर|पहुंचा\s*दिया|ट्रिप\s*(खत्म|पूरी)|ride\s*(poori|khatam|complete|done)|drop\s*(ho\s*gaya|kar\s*diya)|राइड\s*(पूरी|खत्म)|ड्रॉप\s*(हो|कर)/.test(t))return[{type:'order_done'}];
+  if(/\b(accept|accepted|le\s*lo|lelo)\b|एक्सेप्ट|ले\s*लो/.test(t))return[{type:'order_accept'}];
+  if(/\b(reject|decline|skip|mana|chhod\s*do|chod\s*do)\b|रिजेक्ट|मना|छोड़\s*दो/.test(t))return[{type:'order_reject'}];
+  if(/share\s*location|location\s*(bhejo|share)|लोकेशन\s*(भेजो|शेयर)|ghar\s*wale/.test(t))return[{type:'share_location'}];
+  if(num&&/target|टारगेट|लक्ष्य/.test(t))return[{type:'target',amount:num}];
+  if(num&&/petrol|diesel|cng|kharcha|kharch|खर्च|पेट्रोल|डीजल|dala|डाला|खाना|chai/.test(t)&&!/mile|मिले/.test(t))return[{type:'expense',amount:num}];
+  if(num&&/mile|mila|jod|add|kamaye|kamaya|मिले|मिला|जोड़|कमाए|कमाया|rupaye|rupee|रुपये|रुपए|\brs\b/.test(t))return[{type:'earn',amount:num}];
+  if(/navigate|नेविगेट|le chal|ले चल|raasta\s*bata|rasta\s*bata|रास्ता\s*बता|directions|wahan\s*tak|वहां\s*तक|वहाँ\s*तक|pahunch|पहुंच|पहुँच/.test(t))return[{type:'navigate',destination:extractDest(raw)||null}];
+  if(isCat(t)&&!num)return[{type:'navigate',destination:extractDest(raw)||t}];
+  if(a.length)return a;
+  if(/message|मैसेज|customer|कस्टमर/.test(t))return[{type:'message'}];
+  if(/penalty|पेनल्टी|kat(a|e)|कट/.test(t))return[{type:'penalty'}];
+  if(/raasta|रास्ता|jam|जाम|traffic|ट्रैफिक|saaf|साफ|aage|आगे/.test(t))return[/jam|जाम|लगा|laga/.test(t)&&!/\?|kya|क्या/.test(t)?{type:'road_report',text:raw}:{type:'road_query'}];
+  return[]}
+
+// ---- navigation: spoken turn-by-turn (OSRM public router + OpenStreetMap search; demo-grade services)
+let nav=null,lastSos=null,pendingSos=null,pendingDest=null,askDest=false,awakeUntil=0;
+const fm=m=>m>=60?`${Math.floor(m/60)} ghante ${m%60} minute`:`${m} minute`;
+const M=(a,b)=>{const r=x=>x*Math.PI/180,h=Math.sin(r(b.lat-a.lat)/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(r(b.lng-a.lng)/2)**2;return 12742000*Math.asin(Math.sqrt(h))};
+const DIR=['uttar','uttar-purab','purab','dakshin-purab','dakshin','dakshin-paschim','paschim','uttar-paschim'];
+const bear=(a,b)=>{const r=x=>x*Math.PI/180,y=Math.sin(r(b.lng-a.lng))*Math.cos(r(b.lat)),x=Math.cos(r(a.lat))*Math.sin(r(b.lat))-Math.sin(r(a.lat))*Math.cos(r(b.lat))*Math.cos(r(b.lng-a.lng));return DIR[Math.round(((Math.atan2(y,x)*180/Math.PI+360)%360)/45)%8]};
+const fd=d=>d>=1000?(d/1000).toFixed(1)+' kilometer':Math.max(10,Math.round(d/10)*10)+' meter';
+const MOD={left:'left','slight left':'halka left','sharp left':'tez left',right:'right','slight right':'halka right','sharp right':'tez right',uturn:'U-turn',straight:'seedha'};
+function instr(s){const m=s.maneuver,t=m.type,d=MOD[m.modifier]||'',on=s.name?` ${s.name} par`:'';
+  if(t==='roundabout'||t==='rotary')return`chakkar par ${m.exit||1} number exit lo${on}`;
+  if(t==='merge')return`${d||'seedha'} merge ho jao`;if(t==='fork')return`${d||'seedha'} wala raasta lo`;
+  if(t==='on ramp'||t==='off ramp')return`${d} ramp lo`;if(m.modifier==='straight')return'seedha chalo'+on;return`${d} mud jao${on}`}
+const GM={TURN_LEFT:'left mud jao',TURN_RIGHT:'right mud jao',TURN_SLIGHT_LEFT:'halka left lo',TURN_SLIGHT_RIGHT:'halka right lo',TURN_SHARP_LEFT:'tez left mud jao',TURN_SHARP_RIGHT:'tez right mud jao',UTURN_LEFT:'U-turn lo',UTURN_RIGHT:'U-turn lo',STRAIGHT:'seedha chalo',RAMP_LEFT:'left ramp lo',RAMP_RIGHT:'right ramp lo',MERGE:'merge ho jao',FORK_LEFT:'left wala raasta lo',FORK_RIGHT:'right wala raasta lo',ROUNDABOUT_LEFT:'chakkar se nikalo',ROUNDABOUT_RIGHT:'chakkar se nikalo'};
+const gtext=x=>(GM[x.m]||'aage mudo')+(x.st?` ${x.st} par`:'');
+async function geocode(q,near){const g=async x=>fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=in&q='+encodeURIComponent(q)+x).then(r=>r.json()).catch(()=>[]);
+  const vb=pos?`&viewbox=${pos.lng-.5},${pos.lat+.5},${pos.lng+.5},${pos.lat-.5}`:'';
+  let r=[];if(near&&pos)for(const d of [.03,.1,.3]){r=await g(`&viewbox=${pos.lng-d},${pos.lat+d},${pos.lng+d},${pos.lat-d}&bounded=1`);if(r[0])break}
+  if(!r[0]&&pos)r=await g(vb+'&bounded=1');if(!r[0])r=await g(vb);
+  return r[0]?{lat:+r[0].lat,lng:+r[0].lon,name:q}:null}
+// Google Routes (two-wheeler, live traffic) via our server; falls back to free OSRM if no Maps key or any error
+async function fetchRoute(to,dest,near){
+  if(S.maps){const r=await api('/api/route',{...pos,to,dest,near}).catch(()=>null);
+    if(r&&r.notfound)return{notfound:1};
+    if(r&&r.end)return{to:{...r.end,name:r.name||(to&&to.name)||dest},steps:(r.steps||[]).map(x=>({loc:{lat:x.lat,lng:x.lng},text:gtext(x)})),total:r.total,mins:r.mins}}
+  if(!to&&dest)to=await geocode(dest,near);if(!to)return{notfound:1};
+  const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${pos.lng},${pos.lat};${to.lng},${to.lat}?steps=true&overview=false`).then(r=>r.json()).catch(()=>null);
+  const rt=r&&r.routes&&r.routes[0];if(!rt)return{to,steps:[]};
+  return{to,total:rt.distance,mins:Math.round(rt.duration/60),steps:rt.legs[0].steps.filter(s=>!['depart','arrive'].includes(s.maneuver.type)&&!(s.maneuver.modifier==='straight'&&s.maneuver.type!=='roundabout')).map(s=>({loc:{lat:s.maneuver.location[1],lng:s.maneuver.location[0]},text:instr(s)}))}}
+async function startNav(to,dest,near){stopNav(true);if(!pos)return say('Location on karo bhai.');
+  const r=await fetchRoute(to,dest,near);
+  if(dest&&!near&&r.to&&M(pos,r.to)>100000){pendingDest={to:r.to};awakeUntil=Date.now()+20000;return say(`${r.to.name||dest} seedhi line mein ${fd(M(pos,r.to))} door hai, bahar ka lamba safar. Navigation shuru karu? Bolo haan ya nahi.`)}
+  if(r.notfound)return say(`${dest||'Wo jagah'} nahi mili. Thoda aur saaf bolo, jaise area ya landmark ke saath.`,'',dest?[link('🗺️ Google Maps mein dhoondho','https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(dest))]:undefined);
+  nav={to:r.to,steps:r.steps,i:0,said:{},lastSay:0,last:Date.now(),total:r.total,mins:r.mins};
+  const mapL=link('🗺️ Map kholo',`https://www.google.com/maps/dir/?api=1&destination=${r.to.lat},${r.to.lng}&travelmode=two-wheeler`);
+  say(nav.steps.length?`${r.to.name||'Manzil'} tak raasta shuru. ${fd(nav.total)} door, lagbhag ${fm(nav.mins)}. Pehle ${nav.steps[0].text}${nav.steps[1]?`, phir ${nav.steps[1].text}`:''}.`:`Seedha raasta nahi mila, ${bear(pos,r.to)} taraf ${fd(M(pos,r.to))} door chalo.`,'',[mapL]);
+  renderNav()}
+let sim=null;
+function stopSim(){if(sim){clearInterval(sim);sim=null}}
+function simulate(){if(!nav)return;stopSim();const path=[pos,...nav.steps.map(x=>x.loc),nav.to],pts=[];let len=0;for(let k=0;k<path.length-1;k++)len+=M(path[k],path[k+1]);const step=Math.max(15,len/500);
+  for(let k=0;k<path.length-1;k++){const a=path[k],b=path[k+1],n=Math.max(1,Math.ceil(M(a,b)/step));for(let j=0;j<n;j++)pts.push({lat:a.lat+(b.lat-a.lat)*j/n,lng:a.lng+(b.lng-a.lng)*j/n})}
+  pts.push({lat:nav.to.lat,lng:nav.to.lng});let i=0;say('Demo drive chalu: aap chalte hue maan kar guidance sunayi jayegi.');
+  sim=setInterval(()=>{if(!nav||i>=pts.length)return stopSim();pos=pts[i++];navTick()},500)}
+function stopNav(quiet){stopSim();if(nav&&!quiet)say('Navigation band kar diya.');nav=null;renderNav()}
+function navTick(){if(!nav||!pos)return;const d=M(pos,nav.to),now=Date.now();
+  if(d<40){say('Aap pahunch gaye.');return stopNav(true)}
+  if(now-nav.last>45000){nav.last=now;fetchRoute(nav.to).then(r=>{if(nav&&r&&r.steps&&r.steps.length){nav.steps=r.steps;nav.i=0}})}                        // re-route from current position (handles wrong turns)
+  const n=nav.steps[nav.i];
+  if(n){const dn=M(pos,n.loc),k=n.loc.lat+','+n.loc.lng;
+    if(dn<200&&!nav.said[k+'a']){nav.said[k+'a']=1;speak(`${fd(dn)} baad ${n.text}`,true)}
+    if(dn<45&&!nav.said[k+'b']){nav.said[k+'b']=1;speak(`Abhi ${n.text}`,true);nav.i++}}
+  else if(now-nav.lastSay>25000){nav.lastSay=now;speak(`${fd(d)} door, ${bear(pos,nav.to)} taraf`,true)}
+  renderNav()}
+async function navigate(dest){
+  if(!dest&&nav)return run([{type:'nav_next'}]);   // already navigating: 'raasta batao' = next turn
+  if(dest)return startNav(null,dest,isCat(dest));
+  if(lastSos)return startNav({lat:lastSos.lat,lng:lastSos.lng,name:lastSos.name+' ke paas'});
+  askDest=true;awakeUntil=Date.now()+15000;say('Kahan jana hai? Jagah ka naam bolo.')}
+
+// ---- actions (shared by Claude and the offline rules)
+const inbox=['Customer keh raha hai ki ghanti mat bajao, bacha so raha hai, khana gate par rakh do.','Customer bol raha hai: gate pe watchman ko bolo, flat 302, lift se aao.'];let mi=0;
+async function run(acts,reply){let spoke=false;
+  for(const a of acts){
+    if(a.type==='emergency')return sosStart();
+    if(a.type==='navigate'){await navigate(a.destination);spoke=true}
+    if(a.type==='nav_stop'){stopNav();spoke=true}
+    if(a.type==='nav_next'){spoke=true;if(!nav)say('Navigation chalu nahi hai. Bolo: Saathi, raasta batao.');else{const n=nav.steps[nav.i],m=nav.steps[nav.i+1];
+      say(n?`${fd(M(pos,n.loc))} baad ${n.text}${m?`, phir ${m.text}`:''}.`:`Seedha chalo. Manzil ${fd(M(pos,nav.to))} door, ${bear(pos,nav.to)} taraf.`)}}
+    if(a.type==='earn'&&a.amount>0){D.earn+=a.amount;D.trips++;logH('earn',a.amount,'Manual kamai');saveD();renderEarn();say(`${rv(a.amount)} jod diye. ${total()}`);spoke=true}
+    if(a.type==='expense'&&a.amount>0){D.exp+=a.amount;logH('exp',a.amount,'Kharcha');saveD();renderEarn();say(`${rv(a.amount)} kharcha likh liya. Aaj ka kharcha ${rv(D.exp)}.`);spoke=true}
+    if(a.type==='target'&&a.amount>0){D.target=a.amount;saveD();renderEarn();say(`Aaj ka target ${rv(a.amount)} set.`);spoke=true}
+    if(a.type==='stats'){stats();spoke=true}
+    if(a.type==='shift'){setShift(!!a.on);spoke=true}
+    if(a.type==='break'){lastRest=lastWater=Date.now();say('Theek hai, aaram karo. Paani zaroor piyo.');spoke=true}
+    if(a.type==='order_accept'){await orderAccept();spoke=true}
+    if(a.type==='order_reject'){orderReject();spoke=true}
+    if(a.type==='order_picked'){await orderPicked();spoke=true}
+    if(a.type==='order_done'){orderDone();spoke=true}
+    if(a.type==='share_location'){say('Location bhejne ke liye button dabao.','',[btn('📍 Location bhejo',shareLoc)]);spoke=true}
+    if(a.type==='app'&&a.name in apps){apps[a.name]=a.on?1:0;drawApps();say(`${a.name} ${a.on?'chalu':'offline'} kar diya.`);spoke=true}
+    if(a.type==='message'){say(inbox[mi++%inbox.length]);spoke=true}
+    if(a.type==='penalty'){say('Demo: aaj ₹40 ki katauti hui kyunki 2 order cancel hue. Teen se zyada cancel par penalty lagti hai.');spoke=true}
+    if(a.type==='road_query'){if(!pos){say('Location on karo bhai.');continue}const r=await api(`/api/road?lat=${pos.lat}&lng=${pos.lng}`);
+      say(r.found?`Nahi bhai, ${r.km} km aage ${r.text}.`:'Aage raasta saaf hai bhai, koi report nahi aayi.');spoke=true}
+    if(a.type==='road_report'&&pos){await api('/api/report',{text:a.text,...pos});say('Theek hai, report daal di. Doosre saathiyon ko pata chal jayega.');spoke=true}}
+  if(!spoke)say(reply||'Samajh nahi aaya. Dobara bolo bhai.')}
+async function handle(raw){say(raw,'me');awakeUntil=Date.now()+20000;
+  if(sosTimer&&/cancel|कैंसिल|रोको|\bruko\b|galti|mistake|false/i.test(raw)){clearTimeout(sosTimer);sosTimer=null;return say('Alert roka gaya.')}
+  if(EMG.test(raw))return sosStart();
+  if(order&&order.stage==='offer'){if(YES.test(raw))return orderAccept();if(NO.test(raw))return orderReject()}                        // emergencies never wait for a network model
+  if(pendingDest){const p=pendingDest;pendingDest=null;if(YES.test(raw))return startNav(p.to);if(NO.test(raw))return say('Theek hai, navigation nahi kiya.')}
+  if(pendingSos){const id=pendingSos;if(YES.test(raw)){pendingSos=null;return accept(id)}if(NO.test(raw)){pendingSos=null;return say('Theek hai.')}}
+  if(askDest&&!rules(raw).some(a=>a.type==='nav_next'||a.type==='nav_stop')){askDest=false;return navigate(extractDest(raw))}
+  if(S.ai){const r=await api('/api/intent',{text:raw,apps}).catch(()=>null);if(r&&r.actions)return run(r.actions,r.reply)}
+  return run(rules(raw))}
+$('go').onclick=()=>{if($('t').value){handle($('t').value);$('t').value=''}};
+$('t').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
+
+// ---- hands-free gate: speech only counts if it starts with "Saathi" (or within 10 s of the last command); emergencies always count
+function wake(t){const w=t.split(/[\s,।.?!]+/).filter(Boolean);
+  for(let i=0;i<Math.min(3,w.length);i++){const s=sk(w[i]);if(s==='st'||s==='srt'||/^(saathi|sathi|साथी)$/i.test(w[i]))return w.slice(i+1).join(' ')}return null}
+function onText(raw){if(Date.now()<mutedUntil)return;const t=(raw||'').trim();if(!t)return;
+  if(EMG.test(t))return handle(t);
+  const rest=wake(t),open=Date.now()<awakeUntil||pendingSos||askDest||pendingDest||(order&&/pickup|picked|utha|deliver|pahuncha|ride|passenger|baith|drop|accept|reject|le\s*lo|पिकअप|उठा|डिलीवर|पहुंचा|राइड|पैसेंजर|बैठ|ड्रॉप|एक्सेप्ट|रिजेक्ट/i.test(t));
+  if(rest===null&&!open){$('st').textContent='Pehle "Saathi" bolo, phir command.';return}
+  if(rest===''){awakeUntil=Date.now()+10000;return say('Haan bolo.')}
+  handle(rest===null?t:rest)}
+
+// ---- emergency
+async function sos(){const call=link('📞 112 call karo','tel:112');
+  if(!pos)return say('Location nahi mil rahi. Seedha 112 par call karo.','sos',[call]);
+  const r=await api('/api/sos',pos);
+  say(r.notified?`Emergency! ${r.notified} paas ke saathiyon ko location bhej di. Ruko, madad aa rahi hai.`:`Abhi paas mein koi saathi online nahi. Alert ${r.ttl_min||30} minute active rahega. Abhi 112 par call karo.`,'sos',[call])}
+$('sos').onclick=sosStart;
+function accept(id){api('/api/sos/ack',{id});if(lastSos)startNav({lat:lastSos.lat,lng:lastSos.lng,name:lastSos.name+' ke paas'})}
+function events(){const es=new EventSource('/api/events?t='+tok);es.onmessage=e=>{const m=JSON.parse(e.data);
+  if(m.type==='sos'){beep();lastSos={lat:m.lat,lng:m.lng,name:m.from};pendingSos=m.id;setTimeout(()=>{if(pendingSos===m.id)pendingSos=null},25000);
+    say(`Emergency! ${m.from} ko madad chahiye, ${m.km} km door. Raasta shuru karu? Bolo haan ya nahi.`,'sos',[btn('Haan, raasta shuru karo',ev=>{pendingSos=null;accept(m.id);ev.target.textContent='Bhej diya ✓'}),link('📍 Map','https://maps.google.com/?q='+m.lat+','+m.lng)])}
+  if(m.type==='ack')say(`${m.by} madad ke liye aa raha hai${m.km!=null?`, ${m.km} km door`:''}.`,'sos')}}
+
+// ---- voice. Wispr streaming + silence detection (no holding), or browser recognition if no Wispr key
+const FR=4096,DICT=['Saathi','Rapido','Zomato','Swiggy','Uber','Ola','flyover','offline','chalu'];
+let stream,ctx,node,q=[],pcm=[],vols=[],sent=0,ws,wsReady=false,wsFail=false,finalP,partial='',listening=false,active=false,busy=false,silent=0,loud=0,ring=[],noise=.01,wl=null;
+const b64=u8=>{let s='';for(let i=0;i<u8.length;i+=8192)s+=String.fromCharCode(...u8.subarray(i,i+8192));return btoa(s)};
+function flush(){while(wsReady&&ws&&ws.readyState===1&&sent<pcm.length){ws.send(JSON.stringify({type:'append',position:sent,audio_packets:{packets:[b64(new Uint8Array(pcm[sent].buffer))],volumes:[vols[sent]],packet_duration:FR/16000,audio_encoding:'wav',byte_encoding:'base64'}}));sent++}}
+function add(f,r){const i=new Int16Array(FR);for(let k=0;k<FR;k++)i[k]=Math.max(-1,Math.min(1,f[k]||0))*32767;pcm.push(i);vols.push(r);flush()}
+async function openWs(){const{access_token}=await api('/api/token',{});if(!access_token)throw 0;
+  ws=new WebSocket('wss://platform-api.wisprflow.ai/api/v1/dash/client_ws?client_key=Bearer%20'+access_token);finalP=new Promise(res=>{ws._fin=res});
+  await new Promise((res,rej)=>{const to=setTimeout(()=>rej(0),3500);
+    ws.onopen=()=>ws.send(JSON.stringify({type:'auth',access_token,language:['hi','en'],context:{app:{name:'Saathi',type:'other'},dictionary_context:DICT}}));
+    ws.onerror=ws.onclose=()=>{wsFail=true;rej(0)};
+    ws.onmessage=e=>{const m=JSON.parse(e.data);
+      if(m.status==='auth'){clearTimeout(to);wsReady=true;flush();res()}
+      else if(m.status==='text'){partial=m.body?.text||partial;if(m.final)ws._fin(m.body?.text)}
+      else if(m.status==='error'){wsFail=true;ws._fin(null)}}})}
+function begin(pre){pcm=[];vols=[];sent=0;wsReady=false;wsFail=false;partial='';loud=0;micUI('hear','🔵','Sun raha hoon…');
+  openWs().catch(()=>{wsFail=true});pre.forEach(f=>add(f,.05))}
+function wav(){const n=pcm.length*FR,h=new DataView(new ArrayBuffer(44)),w=(p,s)=>[...s].forEach((c,i)=>h.setUint8(p+i,c.charCodeAt(0)));
+  w(0,'RIFF');h.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');h.setUint32(16,16,true);h.setUint16(20,1,true);h.setUint16(22,1,true);h.setUint32(24,16000,true);h.setUint32(28,32000,true);h.setUint16(32,2,true);h.setUint16(34,16,true);w(36,'data');h.setUint32(40,n*2,true);
+  const o=new Uint8Array(44+n*2);o.set(new Uint8Array(h.buffer));pcm.forEach((i,k)=>o.set(new Uint8Array(i.buffer),44+k*FR*2));return o}
+async function end(){active=false;busy=true;let text=null;
+  if(loud>=2){micUI('hear','⏳','Samajh raha hoon…');
+    if(wsReady&&!wsFail){ws.send(JSON.stringify({type:'commit',total_packets:sent}));text=await Promise.race([finalP,new Promise(r=>setTimeout(()=>r(null),8000))])}
+    if(!text){const r=await api('/api/transcribe',{audio:b64(wav())}).catch(()=>({}));text=r.text}}   // REST fallback
+  try{ws&&ws.close()}catch{};ring=[];busy=false;setMic();if(text)onText(text)}
+function vad(f){let e=0;for(const v of f)e+=v*v;const r=Math.sqrt(e/f.length),thr=Math.max(.02,noise*3);
+  if(busy||Date.now()<mutedUntil){ring=[];return}
+  if(!active){noise=noise*.95+Math.min(r,.05)*.05;ring.push(f);if(ring.length>2)ring.shift();if(r>thr){active=true;silent=0;begin(ring.splice(0))}}
+  else{add(f,r);if(r>thr)loud++;silent=r>Math.max(.015,noise*2)?0:silent+1;if(silent>=4||pcm.length>=48)end()}}
+async function startWispr(){stream=stream||await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+  ctx=new AudioContext();const src=ctx.createMediaStreamSource(stream);node=ctx.createScriptProcessor(4096,1,1);const r=ctx.sampleRate/16000;
+  node.onaudioprocess=e=>{const d=e.inputBuffer.getChannelData(0);for(let i=0;i<d.length;i+=r)q.push(d[Math.floor(i)]);while(q.length>=FR)vad(Float32Array.from(q.splice(0,FR)))};
+  src.connect(node);node.connect(ctx.destination)}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function srLoop(){if(!listening||recActive)return;if(speechSynthesis.speaking||Date.now()<mutedUntil)return void setTimeout(srLoop,400);
+  rec=new SR();rec.lang='hi-IN';rec.continuous=true;rec.interimResults=false;recActive=true;
+  rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)onText(e.results[i][0].transcript)};
+  rec.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){listening=false;setMic();say('Mic permission do bhai.')}};
+  rec.onend=()=>{recActive=false;if(listening)setTimeout(srLoop,300)};try{rec.start()}catch{recActive=false}}
+function setMic(){listening?micUI('rec','🟢','Sun raha hoon · "Saathi…" bolo'):micUI('','🎙️','Hands-free chalu karo')}
+async function toggle(){
+  if(listening){listening=false;try{rec&&rec.abort()}catch{};try{node&&node.disconnect();ctx&&ctx.close()}catch{};ctx=node=null;q=[];active=false;try{wl&&wl.release()}catch{};return setMic()}
+  try{wl=await navigator.wakeLock?.request('screen')}catch{}      // keep screen on so the mic keeps listening
+  if(S.wispr){try{await startWispr()}catch{return say('Mic permission do bhai.')};listening=true}
+  else if(SR){listening=true;srLoop()}else return say('Is browser mein hands-free voice nahi hai. Chrome use karo ya type karo.');
+  setMic();say('Hands-free chalu. "Saathi" bolkar command do.')}
+$('mic').onclick=toggle;
+
+
+// ================= DRIVER FEATURES =================
+const isCat=d=>/petrol|puncture|tyre|chai|tea|toilet|washroom|hospital|atm|pump|clinic|mechanic|garage|pharmacy|medical/i.test(d||'');
+const rs=n=>'₹'+Math.round(n).toLocaleString('en-IN'),rv=n=>Math.round(n)+' rupaye';
+let UID=localStorage.getItem('saathi_u')||'anon';const pre=()=>'saathi_'+UID+'_';      // every saved item is namespaced per rider
+const localDate=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const dayKey=()=>pre()+'day_'+localDate();
+const D0=()=>({earn:0,trips:0,exp:0,target:1500,online:0,since:null,hist:[]});
+let D=D0();
+function loadDay(){D=D0();try{D={...D,...JSON.parse(localStorage.getItem(dayKey())||'{}')}}catch{}LIM=+(localStorage.getItem(pre()+'lim')||60)}
+const saveD=()=>{try{localStorage.setItem(dayKey(),JSON.stringify(D))}catch{}};
+let lastRest=Date.now(),lastWater=Date.now(),lastSpeedWarn=0;
+const hoursOn=()=>(D.online+(D.since?Date.now()-D.since:0))/36e5;
+const total=()=>`Aaj ka total ${rv(D.earn)}, ${D.trips} trip.`;
+function setShift(on){
+  if(on&&!D.since){D.since=Date.now();lastRest=lastWater=Date.now();say('Shift shuru. Surakshit chalo, helmet pehno.')}
+  else if(!on&&D.since){D.online+=Date.now()-D.since;D.since=null;say(`Shift khatam. Aaj ${D.trips} trip, ${rv(D.earn)} kamaye, ${hoursOn().toFixed(1)} ghante kaam kiya.`)}
+  else say(on?'Shift pehle se chalu hai.':'Shift pehle se band hai.');
+  saveD();renderEarn()}
+function stats(){const h=Math.max(hoursOn(),.05);
+  say(`Aaj ${rv(D.earn)} kamaye, ${D.trips} trip, ${hoursOn().toFixed(1)} ghante. Kharcha ${rv(D.exp)}, bachat ${rv(D.earn-D.exp)}.${D.earn&&hoursOn()>=.25?` Ghante ki kamai ${rv(D.earn/h)}.`:''} Target ka ${Math.round(D.earn/D.target*100)} percent.`)}
+
+// ---- orders (SIMULATED: no real platform feed is connected)
+let order=null,orderTimer=null;
+const SHOPS=['Burger Point','Sharma Sweets','Pizza Corner','Biryani House','Chai Sutta','Cafe Aroma','Dosa Plaza'];
+const isFood=p=>['Zomato','Swiggy'].includes(p);
+const PLACES=['Metro Station','Bus Stand','Railway Station','Mall Gate','College Gate','Hospital Gate','Market Chowk'];
+const W=o=>o.food?{pick:'Order mil gaya. Ab customer ki taraf.',done:'Delivery poori.',s1:'Pickup ke liye chalo',s2:'Delivery ke liye chalo',b1:'📦 Pickup ho gaya',b2:'✔ Delivery ho gayi'}:{pick:'Passenger baith gaya. Ab drop ki taraf.',done:'Ride poori.',s1:'Passenger ko lene chalo',s2:'Passenger ko drop karo',b1:'🧍 Passenger baith gaya',b2:'✔ Ride poori'};
+const verdict=p=>p>=12?['good','Achha order hai']:p>=8?['ok','Theek-thaak hai']:['bad','Paisa kam hai, soch ke lo'];
+function demoOrder(){if(!pos)return say('Pehle location on karo.');
+  const on=Object.keys(apps).filter(k=>apps[k]),plat=on[Math.floor(Math.random()*on.length)];if(!plat)return say('Pehle koi platform chalu karo: Rapido, Zomato, Swiggy, Uber ya Ola.');const food=isFood(plat);if(!D.since)setShift(true);
+  const k1=+(.5+Math.random()*1.3).toFixed(1),k2=+(1.5+Math.random()*5.5).toFixed(1),fare=Math.round(22+(k1+k2)*7+Math.random()*25),br=Math.random()*6.28;
+  const off=(d,b)=>({lat:pos.lat+Math.cos(b)*d/111,lng:pos.lng+Math.sin(b)*d/(111*Math.cos(pos.lat*Math.PI/180))});
+  clearTimeout(orderTimer);
+  order={plat,food,fare,km:+(k1+k2).toFixed(1),pickup:{...off(k1,br),name:(food?SHOPS:PLACES)[Math.floor(Math.random()*(food?SHOPS:PLACES).length)]},drop:{...off(k1+k2,br+(Math.random()-.5)*1.5),name:food?'Customer':'Passenger ka drop'},stage:'offer'};
+  const pk=fare/order.km;renderOrder();
+  say(`${food?`Naya ${plat} order.`:`Nayi ${plat} ride request.`} ${rv(fare)}, kul ${order.km} kilometer, ${Math.round(pk)} rupaye per kilometer. ${verdict(pk)[1]}. Lena hai? Bolo accept ya reject.`);
+  orderTimer=setTimeout(()=>{if(order&&order.stage==='offer'){order=null;renderOrder();say('Order nikal gaya.')}},30000)}
+function orderAccept(){if(!order||order.stage!=='offer')return say('Abhi koi order nahi hai.');clearTimeout(orderTimer);order.stage='pickup';renderOrder();
+  say(order.food?`Order accept. ${order.pickup.name} ki taraf chalo.`:`Ride accept. ${order.pickup.name} par passenger ko lene chalo.`);return startNav({lat:order.pickup.lat,lng:order.pickup.lng,name:order.pickup.name})}
+function orderReject(){if(!order||order.stage!=='offer')return say('Abhi koi order nahi hai.');clearTimeout(orderTimer);order=null;renderOrder();say('Order chhod diya.')}
+function orderPicked(){if(!order||order.stage!=='pickup')return say('Pehle order accept karo.');order.stage='drop';renderOrder();say(W(order).pick);return startNav({lat:order.drop.lat,lng:order.drop.lng,name:order.drop.name})}
+function orderDone(){if(!order||order.stage==='offer')return say('Abhi koi chalta hua order nahi hai.');const f=order.fare,w=W(order);D.earn+=f;D.trips++;logH('earn',f,order.food?order.plat+' · '+order.pickup.name:order.plat+' ride · '+order.pickup.name);order=null;renderOrder();stopNav(true);saveD();renderEarn();say(`${w.done} ${rv(f)} jude. ${total()}`)}
+const etaMin=()=>nav&&pos?Math.max(1,Math.round(M(pos,nav.to)/333)):5;
+const etaSms=()=>{location.href='sms:?&body='+encodeURIComponent(`Main ${etaMin()} minute mein pahunch raha hoon. - Saathi se bheja`)};
+function renderOrder(){const c=$('order');if(!order){c.innerHTML='<div class="empty"><b>Abhi koi order nahi</b><small>Shift online rakho. Neeche button se demo order dekho (simulated).</small><button class="ghost" id="qo">🛵 Demo order</button></div>';c.querySelector('#qo').onclick=demoOrder;return}const pk=order.fare/order.km,cl=verdict(pk)[0];
+  const st={offer:order.food?'Naya order':'Nayi ride request',pickup:W(order).s1,drop:W(order).s2}[order.stage];
+  c.innerHTML=`<div class="oh"><span class="badge">${order.plat}</span><span class="badge demo">DEMO</span><small>${st}</small></div><div class="of"><b>${rs(order.fare)}</b><div><span class="pk ${cl}">${rs(pk)}/km</span><small> · ${order.km} km</small></div></div><div class="route"><div>🟢 ${order.pickup.name}</div><div>🔴 ${order.drop.name}</div></div><div class="ob"></div>`;
+  const b=c.querySelector('.ob'),mk=(t,cls,f)=>{const x=document.createElement('button');x.textContent=t;x.className=cls;x.onclick=f;b.append(x)};
+  if(order.stage==='offer'){mk('✖ Reject','no',orderReject);mk('✔ Accept','yes',orderAccept)}
+  else{mk('✉ ETA bhejo','alt',etaSms);mk(order.stage==='pickup'?W(order).b1:W(order).b2,'yes',order.stage==='pickup'?orderPicked:orderDone)}}
+
+// ---- safety: share location, rest reminders, speed, SOS cancel window
+function shareLoc(){if(!pos)return say('Location nahi mil rahi.');const t='Meri live location: https://maps.google.com/?q='+pos.lat+','+pos.lng;
+  navigator.share?navigator.share({text:t}).catch(()=>{}):window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')}
+setInterval(()=>{renderEarn();if(!D.since)return;const n=Date.now();
+  if(n-lastRest>4*36e5){lastRest=n;say('Aap 4 ghante se chal rahe ho. 10 minute ruko, paani piyo aur aaram karo.')}
+  else if(n-lastWater>90*6e4){lastWater=n;say('Paani pi lo bhai, 90 minute ho gaye.')}},30000);
+function speedUI(ms){if(ms==null||isNaN(ms))return;const k=Math.round(ms*3.6);$('spd').textContent=k+' km/h';$('spd').className='spd'+(k>LIM?' bad':'');
+  if(k>LIM&&Date.now()-lastSpeedWarn>60000){lastSpeedWarn=Date.now();speak('Speed zyada hai, dhire chalo.',true)}}
+let sosTimer=null;
+function sosStart(){if(sosTimer)return;say('Emergency alert 5 second mein jayega. Rokne ke liye "cancel" bolo.','sos',[btn('Cancel karo',()=>{clearTimeout(sosTimer);sosTimer=null;say('Alert roka gaya.')})]);sosTimer=setTimeout(()=>{sosTimer=null;sos()},5000)}
+
+// ---- UI wiring (driver-app look)
+var curTab='home';
+const I={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',user:'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21a2 2 0 0 0 4 0"/>',kbd:'<path d="M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M7 14h10"/>',mic:'<path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zM5 11a7 7 0 0 0 14 0M12 18v3"/>',power:'<path d="M12 3v9M6.4 6.6a8 8 0 1 0 11.2 0"/>',fuel:'<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M4 21h10M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3M7 8h4"/>',pin:'<path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12zM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/>'};
+const ico=(k,z=22)=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+let LIM=60,trRange='day',toastT;
+function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{e.hidden=true},3500)}
+function logH(type,amt,label){D.hist=(D.hist||[]).concat({t:Date.now(),type,amt,label}).slice(-60)}
+function greet(){const h=new Date().getHours(),n=localStorage.getItem('saathi_n')||'Rider',c=(n.trim()[0]||'S').toUpperCase();
+  $('gr').textContent=h<12?'Good Morning!':h<17?'Good Afternoon!':'Good Evening!';$('nm').textContent=n;$('av').textContent=c;$('pf_av').textContent=c;$('pf_nm').textContent=n}
+function renderEarn(){const h=hoursOn(),pct=Math.min(100,D.earn/D.target*100),on=!!D.since;
+  $('e_amt').textContent=rs(D.earn);$('e_trips').textContent=D.trips;$('e_hrs').textContent=h<1?Math.round(h*60)+'m':h.toFixed(1)+'h';
+  $('e_rph').textContent=h>=.25?rs(D.earn/h):'—';$('ring').setAttribute('stroke-dasharray',`${(pct*2.2).toFixed(1)} 220`);$('e_pct').textContent=Math.round(D.earn/D.target*100)+'%';
+  $('e_goal').textContent=`Target ${rs(D.target)} · kharcha ${rs(D.exp)} · bachat ${rs(D.earn-D.exp)}`;
+  $('shift').textContent=on?'● Online':'● Offline';$('shift').className='chip '+(on?'on':'off');$('t_shift').lastChild.textContent=on?'Go Offline':'Go Online'}
+const TABS=['home','trips','safety','me'];
+function tab(k){curTab=k;TABS.forEach(x=>{$('s_'+x).hidden=x!==k;$('tb_'+x).className=x===k?'on':''});
+  if(k==='trips')renderTrips();if(k==='safety')renderSafety();if(k==='me')renderProfile();$('scroll').scrollTop=0}
+$('tabs').innerHTML=[['home','home','Home'],['trips','chart','Trips'],['safety','shield','Safety'],['me','user','Profile']].map(([k,i,l])=>`<button id="tb_${k}">${ico(i)}<span>${l}</span></button>`).join('');
+TABS.forEach(k=>{$('tb_'+k).onclick=()=>tab(k)});
+$('kb').innerHTML=ico('kbd');$('bell').innerHTML=ico('bell')+'<i id="dot" hidden></i>';
+$('kb').onclick=()=>{const t=$('typebar');t.hidden=!t.hidden;if(!t.hidden)$('t').focus()};
+$('bell').onclick=()=>{$('dot').hidden=true;tab('home');$('log').scrollIntoView()};
+$('tiles').innerHTML=`<button id="t_shift">${ico('power',26)}<b>Go Online</b></button><button id="t_fuel">${ico('fuel',26)}<b>Find Fuel</b></button><button id="t_share">${ico('pin',26)}<b>Share Location</b></button>`;
+$('t_shift').onclick=()=>setShift(!D.since);$('shift').onclick=()=>setShift(!D.since);$('t_fuel').onclick=()=>navigate('petrol pump');$('t_share').onclick=shareLoc;
+const NEAR=[['Puncture','tyre puncture repair'],['Chai','tea stall'],['Washroom','public toilet'],['Hospital','hospital'],['ATM','atm'],['Pharmacy','pharmacy']];
+$('near').innerHTML=NEAR.map(([l,q])=>`<button data-q="${q}">${l}</button>`).join('');$('near').onclick=e=>{const q=e.target.dataset.q;if(q)navigate(q)};
+$('apps').onclick=e=>{const k=e.target.dataset.k;if(k){apps[k]=apps[k]?0:1;drawApps()}};
+$('nb_demo').onclick=()=>simulate();$('nb_stop').onclick=()=>stopNav();
+function renderNav(){const c=$('nav');if(!nav){c.hidden=true;return}c.hidden=false;const n=nav.steps[nav.i],d=pos?M(pos,nav.to):0;
+  $('turn').textContent=n?n.text:'Seedha chalo';$('tdist').textContent=n&&pos?fd(M(pos,n.loc)):'';$('navsub').textContent=`${nav.to.name||'Manzil'} · ${fd(d)} baaki · ~${etaMin()} min`}
+function micUI(c,i,l){$('mic').className='fab mic '+c;$('mi').innerHTML=i==='⏳'?'<b style="font-size:26px">…</b>':ico('mic',36);$('micl').textContent=l}
+
+// trips
+function weekData(){const o=[];for(let i=6;i>=0;i--){const d=new Date(Date.now()-i*864e5-new Date().getTimezoneOffset()*6e4),k=pre()+'day_'+d.toISOString().slice(0,10);let v={};try{v=JSON.parse(localStorage.getItem(k)||'{}')}catch{}
+  o.push({d:['Rav','Som','Man','Bud','Gur','Shu','Sha'][d.getUTCDay()],earn:v.earn||0})}return o}
+function renderTrips(){$('tp_day').className=trRange==='day'?'on':'';$('tp_week').className=trRange==='week'?'on':'';const b=$('tr_body');
+  if(trRange==='day'){const L=(D.hist||[]).slice().reverse();
+    b.innerHTML=`<div class="two"><div class="mini"><small>Kamai</small><b>${rs(D.earn)}</b></div><div class="mini"><small>Kharcha</small><b>${rs(D.exp)}</b></div></div>`+(L.length?L.map(x=>`<div class="li"><div><b>${x.label}</b><small>${new Date(x.t).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}</small></div><span class="${x.type==='earn'?'pos':'neg'}">${x.type==='earn'?'+':'−'}${rs(x.amt)}</span></div>`).join(''):'<div class="card empty"><b>Abhi koi entry nahi</b><small>"450 rupaye mile" bolo ya demo order poora karo.</small></div>')}
+  else{const w=weekData(),mx=Math.max(1,...w.map(x=>x.earn)),sum=w.reduce((a,x)=>a+x.earn,0);
+    b.innerHTML=`<div class="two"><div class="mini"><small>7 din ki kamai</small><b>${rs(sum)}</b></div><div class="mini"><small>Roz ka average</small><b>${rs(sum/7)}</b></div></div><div class="bars">${w.map(x=>`<div><i style="height:${Math.max(4,x.earn/mx*100)}%"></i><small>${x.d}</small></div>`).join('')}</div>`}}
+$('tp_day').onclick=()=>{trRange='day';renderTrips()};$('tp_week').onclick=()=>{trRange='week';renderTrips()};
+
+// safety
+function renderSafety(){const h=hoursOn(),left=D.since?Math.max(0,Math.round((4*36e5-(Date.now()-lastRest))/6e4)):null;
+  $('sf_info').innerHTML=`<div class="li"><div><b>Online</b><small>Aaj ka kaam</small></div><span>${h.toFixed(1)} ghante</span></div><div class="li"><div><b>Agla break</b><small>Har 4 ghante mein aaram</small></div><span>${left==null?'shift band':left+' min'}</span></div><div class="li"><div><b>Speed alert</b><small>Isse upar warning milegi</small></div><span>${LIM} km/h</span></div>`}
+$('sf_sos').onclick=sosStart;$('sf_share').onclick=shareLoc;
+
+// profile
+function setTheme(m){try{m==='auto'?document.documentElement.removeAttribute('data-theme'):document.documentElement.setAttribute('data-theme',m)}catch{}localStorage.setItem('saathi_th',m)}
+function renderProfile(){$('pf_tg').value=D.target;$('pf_lim').value=LIM}
+$('pf_save').onclick=()=>{const t=+$('pf_tg').value,l=+$('pf_lim').value;if(t>0){D.target=t;saveD()}if(l>=20&&l<=120){LIM=l;localStorage.setItem(pre()+'lim',l)}renderEarn();toast('Save ho gaya')};
+['auto','light','dark'].forEach(m=>{$('th_'+m).onclick=()=>setTheme(m)});setTheme(localStorage.getItem('saathi_th')||'auto');
+$('pf_out').onclick=()=>{if(D.since){D.online+=Date.now()-D.since;D.since=null;saveD()}localStorage.removeItem('saathi_t');location.reload()};
+
+// splash
+function showSplash(){$('splash').style.display='flex'}
+const toLogin=t=>{$('splash').style.display='none';$('lt').textContent=t;$('login').style.display='flex'};
+$('gs').onclick=()=>toLogin('Account banao');$('si').onclick=e=>{e.preventDefault();toLogin('Sign in')};
+renderEarn();renderOrder();setMic();tab('home');greet();
+
+async function init(){if(hasInit)return;hasInit=true;$('login').style.display='none';$('splash').style.display='none';loadDay();renderEarn();renderOrder();greet();
+  S=await fetch('/api/status').then(r=>r.json());
+  console.info('Saathi services:',S);
+  const send=p=>{if(sim)return;speedUI(p.coords.speed);pos={lat:p.coords.latitude,lng:p.coords.longitude};api('/api/loc',pos);navTick()};
+  navigator.geolocation?navigator.geolocation.watchPosition(send,()=>say('Location permission do, SOS aur raasta ke liye zaroori hai.'),{enableHighAccuracy:true,maximumAge:2000}):0;
+  setInterval(()=>pos&&!sim&&api('/api/loc',pos),15000);events()}
+tok?init():showSplash();
+</script></body></html>

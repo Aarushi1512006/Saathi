@@ -1,0 +1,22 @@
+# Start everything with:  docker compose up --build
+# Then open http://localhost:3000
+# No API keys are needed to start. Every key below is optional (see .env.example).
+services:
+  saathi:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      DATA_FILE: /data/data.json
+      WISPR_API_KEY: ${WISPR_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      GOOGLE_MAPS_API_KEY: ${GOOGLE_MAPS_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    volumes:
+      - saathi-data:/data
+    restart: unless-stopped
+
+volumes:
+  saathi-data:
