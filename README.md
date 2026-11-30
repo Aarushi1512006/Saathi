@@ -5,6 +5,12 @@ A rider keeps their eyes on the road and talks in Hindi, English or Hinglish: Sa
 handles navigation, earnings, nearby help and emergencies.
 
 
+## Live demo
+
+**https://saathi-arv0.onrender.com/** (open it on a phone, allow microphone and location when asked).
+It runs on a free host: it sleeps after 15 minutes without visitors, so the first load can take about a minute,
+and accounts and data may reset when it restarts. Create a fresh account to try it.
+
 ## Run it (one command, no keys needed)
 
 ```bash
